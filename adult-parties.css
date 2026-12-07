@@ -1,0 +1,111 @@
+main.formats-page > .formats-cover {
+  margin: var(--section-gap) var(--gutter);
+  padding: clamp(20px, 5vw, 62px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(140deg, #fff2a6b3, #ffd0e47a 52%, #dcc8f8a6);
+}
+.formats-cover h1 {
+  max-width: 18ch;
+  margin: 8px 0 14px;
+  font: 600 clamp(38px, 6.4vw, 83px)/.98 var(--display);
+  text-wrap: balance;
+}
+.formats-cover p,
+.format-feature p {
+  max-width: 62ch;
+}
+.formats-location {
+  color: var(--plum);
+  font-weight: 800;
+}
+.formats-page .hero-actions {
+  margin-top: 16px;
+}
+.format-section {
+  scroll-margin-top: 66px;
+}
+.format-feature {
+  display: grid;
+  gap: clamp(18px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(16px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, var(--paper), #ffd0e485);
+}
+.format-feature-festival {
+  background: linear-gradient(145deg, var(--paper), #b8dcff80);
+}
+.format-feature p + p {
+  margin-top: 10px;
+}
+.format-video {
+  justify-self: center;
+  width: min(100%, 280px);
+}
+.format-player {
+  position: relative;
+}
+.format-player video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.format-player .video-start .video-cta-icon {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .formats-cover h1 { animation: formats-heading-in 440ms ease-out both; }
+  @keyframes formats-heading-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .format-player .video-start:hover .video-cta-icon,
+  .format-player .video-start:focus-visible .video-cta-icon {
+    animation: video-invitation 1.35s ease-out 1;
+  }
+}
+.format-video figcaption {
+  margin-top: 6px;
+  color: var(--plum);
+  font-size: .86rem;
+  text-align: center;
+}
+.format-media-slots {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.format-media-slot {
+  display: grid;
+  place-items: center;
+  min-height: 110px;
+  padding: 16px;
+  border: 1px dashed var(--plum);
+  border-radius: var(--radius);
+  background: #fff9fc;
+  color: var(--plum);
+  text-align: center;
+}
+.formats-page > .format-bottom {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 var(--gutter) var(--section-gap);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+@media (min-width: 640px) {
+  .format-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .64fr);
+  }
+  .format-media-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
