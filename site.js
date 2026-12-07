@@ -6,11 +6,9 @@ const dots=document.querySelector('.dots');
 const reviewButtons=reviews.map((_,i)=>{const button=document.createElement('button');button.textContent='●';button.setAttribute('aria-label','Отзыв '+(i+1));button.onclick=()=>show(i);dots.append(button);return button;});
 function show(i){document.querySelector('blockquote').textContent='«'+reviews[i][0]+'»';document.querySelector('.author').textContent=reviews[i][1];reviewButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
 show(0);
-const menu=document.querySelector('#menu');
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
 const showVideo=document.querySelector('#video video');
 const showVideoSources=document.querySelector('#show-video-sources');
-const showVideoStart=document.querySelector('.video-start');
+const showVideoStart=document.querySelector('#video .video-start');
 showVideoStart.hidden=false;
 document.querySelectorAll('[data-watch-show]').forEach(trigger=>trigger.addEventListener('click',()=>{
   if(!showVideo.querySelector('source')){

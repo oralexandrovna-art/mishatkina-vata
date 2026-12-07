@@ -1,12 +1,12 @@
-const formatsMenu = document.querySelector('#menu');
-formatsMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => { formatsMenu.open = false; });
+const eventMenu = document.querySelector('#menu');
+eventMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => { eventMenu.open = false; });
 });
 
-const formatVideos = [...document.querySelectorAll('.format-player video')];
-formatVideos.forEach(video => {
+const eventVideos = [...document.querySelectorAll('.format-player video, #video video')];
+eventVideos.forEach(video => {
   video.addEventListener('play', () => {
-    formatVideos.forEach(other => { if (other !== video) other.pause(); });
+    eventVideos.forEach(other => { if (other !== video) other.pause(); });
   });
 });
 

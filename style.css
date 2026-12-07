@@ -508,3 +508,24 @@ main > #prices { background: none; }
   .outdoor-gallery .gallery-slide { flex-basis: calc((100% - 10px) / 2); }
   .event-photo-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.format-player {
+  position: relative;
+}
+.format-player video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.school-event-media {
+  display: grid;
+  gap: 10px;
+}
+.school-event-media .format-player { width: min(100%, 240px); justify-self: center; }
+@media (min-width: 940px) {
+  .school-event-media { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); align-items: start; }
+  .school-event-media .gallery-slide { height: auto; aspect-ratio: 1115 / 1410; }
+  .school-event-media .format-player { width: 100%; }
+}

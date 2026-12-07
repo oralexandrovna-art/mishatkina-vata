@@ -44,16 +44,6 @@ main.formats-page > .formats-cover {
   justify-self: center;
   width: min(100%, 280px);
 }
-.format-player {
-  position: relative;
-}
-.format-player video {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-}
 .format-player .video-start .video-cta-icon {
   animation: none;
 }
