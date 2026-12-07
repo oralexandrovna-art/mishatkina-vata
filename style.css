@@ -462,11 +462,32 @@ main > #prices { background: none; }
   }
 }
 #video { scroll-margin-top: 76px; }
-#video > video {
+#video > .video-frame {
+  position: relative;
   justify-self: center;
   width: min(100%, 320px, 40.5svh);
+  max-width: none;
+}
+.video-frame video {
+  width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
   max-height: none;
   object-fit: contain;
 }
+.video-start {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  min-height: 54px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--plum);
+  box-shadow: 0 2px 12px #321e404d;
+}
+.video-start[hidden] { display: none; }
+.video-start:hover { background: var(--purple); }
+.video-start:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }

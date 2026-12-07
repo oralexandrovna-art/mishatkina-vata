@@ -9,9 +9,19 @@ show(0);
 const menu=document.querySelector('#menu');
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
 const showVideo=document.querySelector('#video video');
-document.querySelector('[data-watch-show]').addEventListener('click',()=>{
+const showVideoSources=document.querySelector('#show-video-sources');
+const showVideoStart=document.querySelector('.video-start');
+showVideoStart.hidden=false;
+document.querySelectorAll('[data-watch-show]').forEach(trigger=>trigger.addEventListener('click',()=>{
+  if(!showVideo.querySelector('source')){
+    showVideo.append(showVideoSources.content.cloneNode(true));
+    showVideo.controls=true;
+    showVideoStart.hidden=true;
+    showVideo.load();
+  }
   showVideo.play().catch(()=>{});
-});
+  if(trigger===showVideoStart)showVideo.focus({preventScroll:true});
+}));
 
 const dialog=document.querySelector('#photo');
 const photos=[...document.querySelectorAll('[data-photo]')];
