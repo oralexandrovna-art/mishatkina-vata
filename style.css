@@ -491,3 +491,20 @@ main > #prices { background: none; }
 .video-start[hidden] { display: none; }
 .video-start:hover { background: var(--purple); }
 .video-start:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+
+#event-photos .outdoor-gallery { margin-top: 0; }
+.outdoor-gallery .gallery-slide,
+.event-photo-examples .gallery-slide {
+  height: clamp(240px, 84vw, 380px);
+}
+.event-photo-examples {
+  display: grid;
+  gap: clamp(12px, 3vw, 24px);
+  margin-top: clamp(18px, 4vw, 34px);
+}
+.event-photo-examples article { min-width: 0; }
+.event-photo-examples .gallery-slide { width: 100%; }
+@media (min-width: 650px) {
+  .outdoor-gallery .gallery-slide { flex-basis: calc((100% - 10px) / 2); }
+  .event-photo-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

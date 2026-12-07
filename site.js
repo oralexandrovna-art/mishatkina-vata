@@ -24,7 +24,7 @@ document.querySelectorAll('[data-watch-show]').forEach(trigger=>trigger.addEvent
 }));
 
 const dialog=document.querySelector('#photo');
-const photos=[...document.querySelectorAll('[data-photo]')];
+let photos=[];
 const photoImage=dialog.querySelector('img');
 const photoPrev=dialog.querySelector('[data-photo-prev]');
 const photoNext=dialog.querySelector('[data-photo-next]');
@@ -37,7 +37,12 @@ function showPhoto(index){
   if(photoPrev) photoPrev.disabled=photoIndex===0;
   if(photoNext) photoNext.disabled=photoIndex===photos.length-1;
 }
-photos.forEach((button,index)=>button.addEventListener('click',()=>{showPhoto(index);dialog.showModal();}));
+document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{
+  const gallery=button.closest('.gallery');
+  photos=gallery?[...gallery.querySelectorAll('[data-photo]')]:[button];
+  showPhoto(photos.indexOf(button));
+  dialog.showModal();
+}));
 (dialog.querySelector('[data-photo-close]')||dialog.querySelector('button')).onclick=()=>dialog.close();
 if(photoPrev) photoPrev.onclick=()=>showPhoto(photoIndex-1);
 if(photoNext) photoNext.onclick=()=>showPhoto(photoIndex+1);
@@ -54,39 +59,41 @@ function openBooking(){
 document.querySelectorAll('a[href="#booking"]').forEach(link=>link.addEventListener('click',openBooking));
 if(location.hash==='#booking') booking.hidden=false;
 
-const track=document.querySelector('.gallery-track');
-const slides=Array.from(track.querySelectorAll('.gallery-slide'));
-const prev=document.querySelector('[data-gallery-prev]');
-const next=document.querySelector('[data-gallery-next]');
-const counter=document.querySelector('.gallery-count');
-let activeSlide=0;
-let requestedSlide=null;
-let scrollTimer;
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-function slideOffset(index){
-  return slides[index].offsetLeft-slides[0].offsetLeft;
-}
-function lastPosition(){
-  return Math.max(0,track.scrollWidth-track.clientWidth);
-}
-function updateGallery(){
-  activeSlide=slides.reduce((closest,_,i)=>Math.abs(slideOffset(i)-track.scrollLeft)<Math.abs(slideOffset(closest)-track.scrollLeft)?i:closest,0);
-  const visibleEnd=slides.reduce((end,slide,i)=>slideOffset(i)+slide.offsetWidth<=track.scrollLeft+track.clientWidth+2 ? i+1 : end,activeSlide+1);
-  counter.textContent=(visibleEnd>activeSlide+1 ? (activeSlide+1)+'–'+visibleEnd : activeSlide+1)+' из '+slides.length;
-  prev.disabled=activeSlide===0;
-  next.disabled=track.scrollLeft>=lastPosition()-2;
-}
-function moveGallery(delta){
-  requestedSlide=Math.max(0,Math.min(slides.length-1,(requestedSlide??activeSlide)+delta));
-  track.scrollTo({left:Math.min(slideOffset(requestedSlide),lastPosition()),behavior:reducedMotion.matches?'instant':'smooth'});
-}
-track.addEventListener('scroll',()=>{updateGallery();clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{requestedSlide=null;updateGallery();},130);},{passive:true});
-track.addEventListener('pointerdown',()=>{requestedSlide=null;},{passive:true});
-track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveGallery(e.key==='ArrowLeft'?-1:1);}});
-prev.onclick=()=>moveGallery(-1);
-next.onclick=()=>moveGallery(1);
-new ResizeObserver(()=>{track.scrollLeft=Math.min(slideOffset(activeSlide),lastPosition());updateGallery();}).observe(track);
-updateGallery();
+document.querySelectorAll('.gallery').forEach(gallery=>{
+  const track=gallery.querySelector('.gallery-track');
+  const slides=Array.from(track.querySelectorAll('.gallery-slide'));
+  const prev=gallery.querySelector('[data-gallery-prev]');
+  const next=gallery.querySelector('[data-gallery-next]');
+  const counter=gallery.querySelector('.gallery-count');
+  let activeSlide=0;
+  let requestedSlide=null;
+  let scrollTimer;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  function slideOffset(index){
+    return slides[index].offsetLeft-slides[0].offsetLeft;
+  }
+  function lastPosition(){
+    return Math.max(0,track.scrollWidth-track.clientWidth);
+  }
+  function updateGallery(){
+    activeSlide=slides.reduce((closest,_,i)=>Math.abs(slideOffset(i)-track.scrollLeft)<Math.abs(slideOffset(closest)-track.scrollLeft)?i:closest,0);
+    const visibleEnd=slides.reduce((end,slide,i)=>slideOffset(i)+slide.offsetWidth<=track.scrollLeft+track.clientWidth+2 ? i+1 : end,activeSlide+1);
+    counter.textContent=(visibleEnd>activeSlide+1 ? (activeSlide+1)+'–'+visibleEnd : activeSlide+1)+' из '+slides.length;
+    prev.disabled=activeSlide===0;
+    next.disabled=track.scrollLeft>=lastPosition()-2;
+  }
+  function moveGallery(delta){
+    requestedSlide=Math.max(0,Math.min(slides.length-1,(requestedSlide??activeSlide)+delta));
+    track.scrollTo({left:Math.min(slideOffset(requestedSlide),lastPosition()),behavior:reducedMotion.matches?'instant':'smooth'});
+  }
+  track.addEventListener('scroll',()=>{updateGallery();clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{requestedSlide=null;updateGallery();},130);},{passive:true});
+  track.addEventListener('pointerdown',()=>{requestedSlide=null;},{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveGallery(e.key==='ArrowLeft'?-1:1);}});
+  prev.onclick=()=>moveGallery(-1);
+  next.onclick=()=>moveGallery(1);
+  new ResizeObserver(()=>{track.scrollLeft=Math.min(slideOffset(activeSlide),lastPosition());updateGallery();}).observe(track);
+  updateGallery();
+});
 
 const caseSection=document.querySelector('#cases');
 const cases=(window.mishatkinaCases||[]).filter(item=>item.title&&item.type&&item.location&&item.task&&item.format&&item.result);
