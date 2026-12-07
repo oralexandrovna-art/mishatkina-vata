@@ -428,3 +428,45 @@ main > #prices { background: none; }
   .intro-host { max-height: clamp(150px, 43vw, 235px); }
   .intro .hero-actions .cta { flex: 1 1 125px; font-size: .875rem; }
 }
+
+/* Video call to action and portrait player */
+.intro .video-cta {
+  gap: 8px;
+  background: linear-gradient(115deg, var(--rose), var(--lilac) 65%, var(--blue));
+}
+.intro .video-cta:hover {
+  background: linear-gradient(115deg, var(--lilac), var(--blue));
+}
+.video-cta-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: white;
+}
+.video-cta-icon::after {
+  content: "";
+  margin-left: 2px;
+  border-block: 5px solid transparent;
+  border-left: 7px solid currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .video-cta-icon { animation: video-invitation 2.6s ease-out 3; }
+  @keyframes video-invitation {
+    0%, 100% { box-shadow: 0 0 0 0 #65367d00; }
+    30% { box-shadow: 0 0 0 2px #65367d40; }
+    75% { box-shadow: 0 0 0 8px #65367d00; }
+  }
+}
+#video { scroll-margin-top: 76px; }
+#video > video {
+  justify-self: center;
+  width: min(100%, 320px, 40.5svh);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: none;
+  object-fit: contain;
+}

@@ -8,6 +8,11 @@ function show(i){document.querySelector('blockquote').textContent='«'+reviews[i
 show(0);
 const menu=document.querySelector('#menu');
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
+const showVideo=document.querySelector('#video video');
+document.querySelector('[data-watch-show]').addEventListener('click',()=>{
+  showVideo.play().catch(()=>{});
+});
+
 const dialog=document.querySelector('#photo');
 const photos=[...document.querySelectorAll('[data-photo]')];
 const photoImage=dialog.querySelector('img');
