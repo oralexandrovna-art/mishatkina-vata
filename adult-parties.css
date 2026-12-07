@@ -105,3 +105,11 @@ main.formats-page > .formats-cover {
   }
   .bachelorette-photo { width: 100%; }
 }
+
+@media (max-width: 639px) {
+  .formats-page .format-video { width: min(100%, 280px, 45svh); }
+}
+@media (max-width: 360px) {
+  .formats-cover h1 { font-size: clamp(31px, 10vw, 38px); }
+  .formats-cover .hero-actions > .cta { flex: 1 1 auto; }
+}

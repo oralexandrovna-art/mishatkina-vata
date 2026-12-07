@@ -535,3 +535,9 @@ main > #prices { background: none; }
   margin: 16px auto 0;
 }
 .outdoor-event-video video { aspect-ratio: 16 / 9; }
+
+@media (max-width: 649px) {
+  #event-photos .gallery-controls { gap: 12px; }
+  .school-event-media { gap: 12px; }
+  .school-event-media .format-player { width: min(100%, 280px, 45svh); }
+}
