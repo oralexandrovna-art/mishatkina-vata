@@ -529,3 +529,9 @@ main > #prices { background: none; }
   .school-event-media .gallery-slide { height: auto; aspect-ratio: 1115 / 1410; }
   .school-event-media .format-player { width: 100%; }
 }
+
+.outdoor-event-video {
+  max-width: 540px;
+  margin: 16px auto 0;
+}
+.outdoor-event-video video { aspect-ratio: 16 / 9; }
