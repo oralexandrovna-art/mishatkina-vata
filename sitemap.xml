@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/adult-parties.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/host.png</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/gallery-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/gallery-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/gallery-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/events/outdoor-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/events/outdoor-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/events/outdoor-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/events/school-birthday.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/events/city-event.webp</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/host-interactive.png</image:loc></image:image>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/host-equipment.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/adult-parties.html</loc>
+    <image:image><image:loc>https://xn--80aaaai7abppo6cg3e.xn--p1ai/assets/formats/bachelorette-photo.webp</image:loc></image:image>
+  </url>
 </urlset>
